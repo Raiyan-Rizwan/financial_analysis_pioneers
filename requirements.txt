@@ -1,0 +1,6 @@
+pandas
+numpy
+yfinance
+finnhub-python
+pyts
+matplotlib
