@@ -1,6 +1,7 @@
-pandas
-numpy
-yfinance
-finnhub-python
-pyts
-matplotlib
+pandas>=3.0
+numpy>=2.5
+yfinance>=1.7
+finnhub-python>=2.4
+pyts>=0.14
+matplotlib>=3.11
+ipykernel>=7.4
