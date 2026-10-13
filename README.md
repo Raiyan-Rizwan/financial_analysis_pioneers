@@ -6,6 +6,7 @@ CSC490 project: predict whether the Magnificent 7 stocks go up or down over the 
 2. [`02_polar_gaf_encoding`](notebooks/02_polar_gaf_encoding.ipynb): map each window to polar coordinates and encode it as GASF/GADF images
 
    ![Polar mapping, GASF, and GADF for one window](assets/gaf_preview.png)
+3. [`03_resnet_smoke_test`](notebooks/03_resnet_smoke_test.ipynb): check a 100-window sample and train a small ResNet-34 on it to make sure the pipeline works end to end
 
 ## Setup
 
