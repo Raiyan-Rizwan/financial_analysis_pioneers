@@ -7,3 +7,5 @@ matplotlib>=3.11
 ipykernel>=7.4
 torch>=2.14
 torchvision>=0.29
+scikit-learn>=1.9
+einops>=0.8

@@ -1,0 +1,2 @@
+Vendored from https://github.com/NX-AI/vision-lstm at commit 381ba95c95c901a2ebc8aa6eabc13e34078e0e29 (unmodified).
+The repo has no pyproject.toml/setup.py, so it cannot be pip-installed; upstream loads it via torch.hub.
