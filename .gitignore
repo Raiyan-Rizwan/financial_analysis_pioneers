@@ -19,3 +19,11 @@ data/processed/
 
 # Operating-system files
 .DS_Store
+
+# Ablation outputs: keep the shared copy, ignore per-run timestamped folders
+results/ablation/*/
+!results/ablation/latest_share/
+
+# Editor settings
+.vscode/
+.idea/

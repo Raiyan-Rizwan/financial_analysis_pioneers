@@ -1,0 +1,387 @@
+{
+  "target": "MAG7",
+  "dataset_file": "data/processed/gaf/MAG7_gaf_48d_stride5.npz",
+  "windows_file": "data/processed/gaf/MAG7_gaf_windows.csv",
+  "git_commit": "1da74642bda9a3cd8144bd0b82219076f7165655 (uncommitted changes present)",
+  "device": "mps",
+  "torch": "2.14.1",
+  "seeds": [
+    490,
+    491
+  ],
+  "baseline": {
+    "encoding": "gadf",
+    "channels": "macro",
+    "class_weight": "balanced",
+    "model": "resnet34",
+    "label": "zero"
+  },
+  "configs": {
+    "baseline": {
+      "encoding": "gadf",
+      "channels": "macro",
+      "class_weight": "balanced",
+      "model": "resnet34",
+      "label": "zero"
+    },
+    "enc_gasf": {
+      "encoding": "gasf",
+      "channels": "macro",
+      "class_weight": "balanced",
+      "model": "resnet34",
+      "label": "zero"
+    },
+    "enc_both": {
+      "encoding": "both",
+      "channels": "macro",
+      "class_weight": "balanced",
+      "model": "resnet34",
+      "label": "zero"
+    },
+    "ch_micro": {
+      "encoding": "gadf",
+      "channels": "micro",
+      "class_weight": "balanced",
+      "model": "resnet34",
+      "label": "zero"
+    },
+    "cw_none": {
+      "encoding": "gadf",
+      "channels": "macro",
+      "class_weight": "none",
+      "model": "resnet34",
+      "label": "zero"
+    },
+    "cw_down2": {
+      "encoding": "gadf",
+      "channels": "macro",
+      "class_weight": "down2",
+      "model": "resnet34",
+      "label": "zero"
+    },
+    "micro_both": {
+      "encoding": "both",
+      "channels": "micro",
+      "class_weight": "balanced",
+      "model": "resnet34",
+      "label": "zero"
+    },
+    "logreg": {
+      "encoding": "gadf",
+      "channels": "macro",
+      "class_weight": "balanced",
+      "model": "logreg",
+      "label": "zero"
+    },
+    "label_median": {
+      "encoding": "gadf",
+      "channels": "macro",
+      "class_weight": "none",
+      "model": "resnet34",
+      "label": "median"
+    },
+    "small_cnn": {
+      "encoding": "gadf",
+      "channels": "macro",
+      "class_weight": "balanced",
+      "model": "small_cnn",
+      "label": "zero"
+    },
+    "micro_gasf": {
+      "encoding": "gasf",
+      "channels": "micro",
+      "class_weight": "balanced",
+      "model": "resnet34",
+      "label": "zero"
+    },
+    "vil_gadf_macro": {
+      "encoding": "gadf",
+      "channels": "macro",
+      "class_weight": "balanced",
+      "model": "vil",
+      "label": "zero",
+      "patch_order": "rowwise"
+    },
+    "vil_both_macro": {
+      "encoding": "both",
+      "channels": "macro",
+      "class_weight": "balanced",
+      "model": "vil",
+      "label": "zero",
+      "patch_order": "rowwise"
+    },
+    "vil_diag_gadf_macro": {
+      "encoding": "gadf",
+      "channels": "macro",
+      "class_weight": "balanced",
+      "model": "vil",
+      "label": "zero",
+      "patch_order": "diagonal"
+    },
+    "vil_diag_both_macro": {
+      "encoding": "both",
+      "channels": "macro",
+      "class_weight": "balanced",
+      "model": "vil",
+      "label": "zero",
+      "patch_order": "diagonal"
+    },
+    "vil_gadf_micro": {
+      "encoding": "gadf",
+      "channels": "micro",
+      "class_weight": "balanced",
+      "model": "vil",
+      "label": "zero",
+      "patch_order": "rowwise"
+    }
+  },
+  "dropped_configs": [],
+  "ablations": {
+    "A": {
+      "title": "Encoding (macro channels)",
+      "configs": [
+        "enc_gasf",
+        "baseline",
+        "enc_both"
+      ],
+      "comparisons": [
+        [
+          "enc_gasf",
+          "baseline"
+        ],
+        [
+          "enc_both",
+          "baseline"
+        ]
+      ]
+    },
+    "B": {
+      "title": "Channel set (GADF)",
+      "configs": [
+        "ch_micro",
+        "baseline"
+      ],
+      "comparisons": [
+        [
+          "ch_micro",
+          "baseline"
+        ]
+      ]
+    },
+    "C": {
+      "title": "Class weight",
+      "configs": [
+        "cw_none",
+        "baseline",
+        "cw_down2"
+      ],
+      "comparisons": [
+        [
+          "cw_none",
+          "baseline"
+        ],
+        [
+          "cw_down2",
+          "baseline"
+        ]
+      ]
+    },
+    "D": {
+      "title": "Channel set \u00d7 encoding",
+      "configs": [
+        "micro_gasf",
+        "enc_gasf",
+        "ch_micro",
+        "baseline",
+        "micro_both",
+        "enc_both"
+      ],
+      "comparisons": [
+        [
+          "micro_gasf",
+          "enc_gasf"
+        ],
+        [
+          "ch_micro",
+          "baseline"
+        ],
+        [
+          "micro_both",
+          "enc_both"
+        ]
+      ]
+    },
+    "E": {
+      "title": "Model capacity",
+      "configs": [
+        "baseline",
+        "small_cnn"
+      ],
+      "comparisons": [
+        [
+          "small_cnn",
+          "baseline"
+        ]
+      ]
+    },
+    "F": {
+      "title": "Label definition",
+      "configs": [
+        "baseline",
+        "label_median"
+      ],
+      "comparisons": [
+        [
+          "label_median",
+          "baseline"
+        ]
+      ]
+    },
+    "G": {
+      "title": "Non-image baseline",
+      "configs": [
+        "baseline",
+        "logreg"
+      ],
+      "comparisons": [
+        [
+          "logreg",
+          "baseline"
+        ]
+      ]
+    },
+    "H": {
+      "title": "Vision-LSTM vs ResNet-34",
+      "configs": [
+        "baseline",
+        "vil_gadf_macro",
+        "vil_diag_gadf_macro",
+        "enc_both",
+        "vil_both_macro",
+        "vil_diag_both_macro",
+        "ch_micro",
+        "vil_gadf_micro"
+      ],
+      "comparisons": [
+        [
+          "vil_gadf_macro",
+          "baseline"
+        ],
+        [
+          "vil_both_macro",
+          "enc_both"
+        ],
+        [
+          "vil_gadf_micro",
+          "ch_micro"
+        ],
+        [
+          "vil_diag_gadf_macro",
+          "vil_gadf_macro"
+        ],
+        [
+          "vil_diag_both_macro",
+          "vil_both_macro"
+        ]
+      ]
+    }
+  },
+  "channel_sets": {
+    "micro": [
+      "AAPL_return",
+      "MSFT_return",
+      "AMZN_return",
+      "GOOGL_return",
+      "META_return",
+      "NVDA_return",
+      "TSLA_return",
+      "MAG7_return"
+    ],
+    "macro": [
+      "AAPL_return",
+      "MSFT_return",
+      "AMZN_return",
+      "GOOGL_return",
+      "META_return",
+      "NVDA_return",
+      "TSLA_return",
+      "MAG7_return",
+      "VIX_return",
+      "TNX_change",
+      "CURVE_change",
+      "DXY_return",
+      "HYG_return",
+      "MAG7_mean_mspr"
+    ]
+  },
+  "training": {
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 32,
+    "max_epochs": 15,
+    "early_stopping": "patience 4 on validation loss; best-validation-loss weights restored"
+  },
+  "class_weights": {
+    "none": null,
+    "balanced": "n / (2 * count), training split only",
+    "down2": [
+      2.0,
+      1.0
+    ]
+  },
+  "labels": {
+    "zero": "up if 5-day return > 0",
+    "median": "up if 5-day return > training-split median (none weights)"
+  },
+  "logreg": "StandardScaler + LogisticRegression(C=1.0, class_weight balanced as baseline), fit on train split, on flattened scaled series x = cos(polar_angles) (exact inverse of notebook 02's arccos; the tanh-squashed trailing z-scores that the GAF images are built from)",
+  "split": {
+    "train": {
+      "n": 282,
+      "from": "2017-12-06",
+      "to": "2023-07-11",
+      "up_share": 0.6064
+    },
+    "val": {
+      "n": 70,
+      "from": "2023-10-04",
+      "to": "2025-02-20",
+      "up_share": 0.5857
+    },
+    "test": {
+      "n": 70,
+      "from": "2025-05-16",
+      "to": "2026-10-01",
+      "up_share": 0.6429
+    }
+  },
+  "purge_windows": 11,
+  "total_runtime_min": 26.29326563278834,
+  "appended_configs": [
+    "micro_gasf",
+    "vil_gadf_macro",
+    "vil_both_macro",
+    "vil_diag_gadf_macro",
+    "vil_diag_both_macro",
+    "vil_gadf_micro"
+  ],
+  "vision_lstm": {
+    "implementation": "official VisionLSTM2 from NX-AI/vision-lstm @ 381ba95c95c901a2ebc8aa6eabc13e34078e0e29 (vendored unmodified in experiments/third_party/vision_lstm; not pip-installable)",
+    "dim": 128,
+    "depth": 6,
+    "patch_size": 4,
+    "depth_meaning": "block pairs; each pair = forward + reversed mLSTM block (12 mLSTM blocks)",
+    "tokens": "48x48 / 4x4 patches = 12x12 = 144",
+    "head": "features mode, mean-pool over tokens, Linear(128, 2)",
+    "patch_orders": {
+      "rowwise": "official alternating rowwise scan",
+      "diagonal": "mLSTM scan reordered along anti-diagonals (i + j constant, ties by i); reversed blocks scan the same order backwards; 2D conv unchanged"
+    },
+    "training": "same split, purge gap, Adam lr 1e-3, wd 1e-4, batch 32, 15 epochs, patience 4 as ResNet-34",
+    "device": "mps"
+  },
+  "per_run_columns": {
+    "n_params": "trainable parameters (logreg: coefficients + intercept)",
+    "sec_per_epoch": "run wall time / epochs run"
+  }
+}
