@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture Ideas</title>
+<style>
+  :root {
+    --bg: #f7f6f2; --surface: #ffffff; --ink: #1d1d1b; --muted: #6b6a63; --line: #dddbd2;
+    --input: #e8f0fb; --input-ink: #1f4f8f;
+    --enc: #eef5ea; --enc-ink: #2f6b2a;
+    --mix: #fbf1e3; --mix-ink: #8a5212;
+    --head: #f3ecf8; --head-ink: #5f3487;
+    --frozen: #eeeeee; --frozen-ink: #555555;
+    --accent: #1f4f8f; --good: #2f6b2a; --warn: #8a5212;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #171716; --surface: #21211f; --ink: #ecebe6; --muted: #a3a29b; --line: #3a3a36;
+      --input: #1c2b40; --input-ink: #9cc2f2;
+      --enc: #1f2e1d; --enc-ink: #a5d69d;
+      --mix: #35281a; --mix-ink: #f0c08a;
+      --head: #2c2236; --head-ink: #d2b4ef;
+      --frozen: #2c2c2a; --frozen-ink: #bdbdb8;
+      --accent: #9cc2f2; --good: #a5d69d; --warn: #f0c08a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #171716; --surface: #21211f; --ink: #ecebe6; --muted: #a3a29b; --line: #3a3a36;
+    --input: #1c2b40; --input-ink: #9cc2f2;
+    --enc: #1f2e1d; --enc-ink: #a5d69d;
+    --mix: #35281a; --mix-ink: #f0c08a;
+    --head: #2c2236; --head-ink: #d2b4ef;
+    --frozen: #2c2c2a; --frozen-ink: #bdbdb8;
+    --accent: #9cc2f2; --good: #a5d69d; --warn: #f0c08a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 19px; margin: 0; }
+  h3 { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 40px 0 12px; }
+  p { margin: 8px 0; }
+  .lede { color: var(--muted); max-width: 70ch; }
+  code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--frozen); padding: 1px 5px; border-radius: 4px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin: 16px 0; }
+  .card header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+  .num { font-weight: 700; color: var(--accent); }
+  .pill { font-size: 12px; padding: 2px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+  .pill.top { color: var(--good); border-color: currentColor; }
+  .diagram { overflow-x: auto; margin: 14px 0 6px; }
+  .diagram svg { display: block; min-width: 640px; width: 100%; height: auto; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; }
+  .cols div b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; margin-top: 8px; }
+  .why b { color: var(--good); } .risk b { color: var(--warn); }
+  .cols ul { margin: 4px 0; padding-left: 18px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tablewrap { overflow-x: auto; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .formula { font: 16px ui-monospace, Menlo, monospace; background: var(--input); color: var(--input-ink);
+             padding: 12px 14px; border-radius: 8px; overflow-x: auto; }
+  .fig { width: 100%; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px;
+                         margin-right: 6px; vertical-align: -2px; background: var(--c); border: 1px solid var(--line); }
+  @media (max-width: 640px) { .cols { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Architecture ideas</h1>
+  <p class="lede">Six models aimed at the main problem the ablation found: about 282 training windows feeding a
+    21-million-parameter ResNet-34, which lost to logistic regression (test AUC 0.620 vs 0.570). Each is a runnable
+    sketch in <code>architectures/models.py</code>; parameter counts below come from running it.</p>
+
+  <h3>The merged image all six build on</h3>
+  <div class="card">
+    <div class="formula">M<sub>ij</sub> = (GASF<sub>ij</sub> + GADF<sub>ij</sub>) / 2 = cos(φ<sub>i</sub> − π/4) · cos(φ<sub>j</sub> + π/4)</div>
+    <p>One channel per series instead of two, and nothing is lost: GASF = M + Mᵀ and GADF = M − Mᵀ
+      (checked numerically in <code>models.py</code>). Because M is an outer product of two 48-day vectors,
+      the 1-D series already holds everything the image does, which is why ideas 5 and 6 also feed the raw series.</p>
+    <img class="fig" src="figures/merged_gaf.png" alt="GASF, GADF and the merged image M for the MAG7 index return, last window">
+  </div>
+
+  <h3>At a glance</h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>#</th><th>Idea</th><th>Attacks</th><th class="n">Trainable params</th><th>Effort</th></tr></thead>
+    <tbody>
+      <tr><td>—</td><td>Current ResNet-34, GASF + GADF (28 ch)</td><td>—</td><td class="n">21,292,418</td><td>—</td></tr>
+      <tr><td>1</td><td>Merged-image small CNN</td><td>Channels per frame</td><td class="n">96,898</td><td>Smallest change</td></tr>
+      <tr><td>2</td><td>Shared per-series encoder</td><td>Mixing 14 series in one frame</td><td class="n">58,034</td><td>Medium</td></tr>
+      <tr><td>3</td><td>Pooled-stock model ★</td><td>Too few samples (7× more)</td><td class="n">58,098</td><td>Medium: new dataset view</td></tr>
+      <tr><td>4</td><td>Frozen pretrained probe</td><td>Too many trained weights</td><td class="n">14,338</td><td>Small</td></tr>
+      <tr><td>5</td><td>1-D + image two-branch</td><td>Image hides the time order</td><td class="n">56,354</td><td>Medium</td></tr>
+      <tr><td>6</td><td>Logistic regression + image residual ★</td><td>Beating the winning baseline</td><td class="n">7,426</td><td>Small</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="legend" style="margin-top:14px">
+    <span style="--c: var(--input)">input</span>
+    <span style="--c: var(--enc)">trained encoder</span>
+    <span style="--c: var(--frozen)">frozen</span>
+    <span style="--c: var(--mix)">mixing / fusion</span>
+    <span style="--c: var(--head)">output head</span>
+  </div>
+
+  <h3>The ideas</h3>
+
+  <section class="card" id="i1">
+    <header><h2><span class="num">1</span> Merged-image small CNN</h2><span class="pill">96,898 params</span></header>
+    <p>Swap the 28-channel GASF + GADF stack for 14 merged images and use the small CNN from the ablation instead of ResNet-34.</p>
+    <div class="diagram" data-spec="i1"></div>
+    <div class="cols">
+      <div class="why"><b>Why it might help</b><ul><li>Half the input channels with the same information.</li><li>220× fewer parameters than ResNet-34.</li></ul></div>
+      <div class="risk"><b>Risk</b><ul><li>Still 14 series mixed in the first conv; may only match <code>enc_both</code>.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="card" id="i2">
+    <header><h2><span class="num">2</span> Shared per-series encoder</h2><span class="pill">58,034 params</span></header>
+    <p>Each series' image goes through the <em>same</em> tiny CNN on its own, giving 14 tokens. A learned
+      series embedding says which token is which, and one attention layer lets them interact before pooling.
+      This is the most direct answer to "too much on one frame": no frame ever holds more than one series.</p>
+    <div class="diagram" data-spec="i2"></div>
+    <div class="cols">
+      <div class="why"><b>Why it might help</b><ul><li>The encoder gets 14 training images per window instead of 1.</li><li>Adding or dropping a series doesn't change the encoder.</li></ul></div>
+      <div class="risk"><b>Risk</b><ul><li>Cross-series patterns are only learned at the token stage.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="card" id="i3">
+    <header><h2><span class="num">3</span> Pooled-stock model</h2><span class="pill top">recommended</span><span class="pill">58,098 params</span></header>
+    <p>Turn every window into seven samples, one per stock. Each sample sees that stock's own image, the
+      Mag 7 index and the six macro series, plus a stock embedding, and predicts that stock's 5-day direction.
+      Uses the idea 2 network as its backbone.</p>
+    <div class="diagram" data-spec="i3"></div>
+    <div class="cols">
+      <div class="why"><b>Why it might help</b><ul><li>About 282 → 1,974 training samples, the biggest lever available.</li><li>Learns patterns shared across stocks, not one stock's quirks.</li></ul></div>
+      <div class="risk"><b>Risk</b><ul><li>The seven samples from one window are correlated, so the gain is less than 7×.</li><li>Predicts single stocks; the index target needs averaging the seven outputs.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="card" id="i4">
+    <header><h2><span class="num">4</span> Frozen pretrained probe</h2><span class="pill">14,338 params</span></header>
+    <p>Run each series' image through an ImageNet-trained ResNet-18 that is never updated, then fit only a
+      linear head (or sklearn logistic regression on cached features).</p>
+    <div class="diagram" data-spec="i4"></div>
+    <div class="cols">
+      <div class="why"><b>Why it might help</b><ul><li>Generic texture features with nothing to overfit in the backbone.</li><li>Features can be computed once; fitting is seconds.</li></ul></div>
+      <div class="risk"><b>Risk</b><ul><li>ImageNet features may not suit GAF patterns.</li><li>7,168 features vs 282 samples still needs strong regularization.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="card" id="i5">
+    <header><h2><span class="num">5</span> 1-D + image two-branch</h2><span class="pill">56,354 params</span></header>
+    <p>Since M is built from the 48-day series, give the model that series directly through a temporal
+      convolution branch, alongside a small image branch, and fuse them at the end.</p>
+    <div class="diagram" data-spec="i5"></div>
+    <div class="cols">
+      <div class="why"><b>Why it might help</b><ul><li>The 1-D branch sees time order explicitly; the image branch sees pairwise structure.</li><li>Shows whether the image adds anything over the series.</li></ul></div>
+      <div class="risk"><b>Risk</b><ul><li>If the 1-D branch alone does as well, the image is dead weight (still a useful result).</li></ul></div>
+    </div>
+  </section>
+
+  <section class="card" id="i6">
+    <header><h2><span class="num">6</span> Logistic regression + image residual</h2><span class="pill top">recommended</span><span class="pill">7,426 params</span></header>
+    <p>Start from the model that already wins. A linear layer on the flattened series is logistic regression;
+      a small image CNN adds a correction to its logit. The CNN's last layer starts at zero, so training begins
+      exactly at logistic regression and weight decay keeps the correction small unless the images help.</p>
+    <div class="diagram" data-spec="i6"></div>
+    <div class="cols">
+      <div class="why"><b>Why it might help</b><ul><li>Can't start worse than the 0.620 AUC baseline.</li><li>Directly answers "do GAF images add anything?"</li></ul></div>
+      <div class="risk"><b>Risk</b><ul><li>The correction may stay near zero, meaning the images add little.</li></ul></div>
+    </div>
+  </section>
+
+  <h3>Suggested order</h3>
+  <div class="card">
+    <p><b>6 first</b>, because it is cheap and tells you whether the images carry any signal beyond logistic regression.
+      Then <b>3</b>, because more samples is the change most likely to move accuracy. Ideas 1, 2 and 4 are
+      quick ablation rows to run alongside. Keep the test set at 70 windows in mind: accuracy differences under
+      about 6 points are within noise, so compare balanced accuracy and AUC.</p>
+  </div>
+</main>
+
+<script>
+// Node: [id, col, row, label, sublabel, kind]; kinds: input, enc, frozen, mix, head. Edges: [from, to].
+const SPECS = {
+  i1: { nodes: [
+      ["in", 0, 0, "φ: 14 × 48", "polar angles", "input"],
+      ["m", 1, 0, "Merged M", "14 × 48 × 48", "input"],
+      ["c", 2, 0, "3 conv blocks", "32 → 64 → 128", "enc"],
+      ["p", 3, 0, "Global avg pool", "128", "mix"],
+      ["h", 4, 0, "Dropout + Linear", "up / down", "head"]],
+    edges: [["in","m"],["m","c"],["c","p"],["p","h"]] },
+  i2: { nodes: [
+      ["m", 0, 1, "Merged M", "14 × 48 × 48", "input"],
+      ["s1", 1, 0, "AAPL image", "1 × 48 × 48", "input"],
+      ["s2", 1, 1, "…", "one per series", "input"],
+      ["s3", 1, 2, "HYG image", "1 × 48 × 48", "input"],
+      ["e1", 2, 0, "Tiny CNN", "shared weights", "enc"],
+      ["e2", 2, 1, "Tiny CNN", "shared weights", "enc"],
+      ["e3", 2, 2, "Tiny CNN", "shared weights", "enc"],
+      ["t", 3, 1, "14 tokens × 64", "+ series embedding", "mix"],
+      ["a", 4, 1, "Self-attention", "1 layer, 4 heads", "mix"],
+      ["h", 5, 1, "Mean + Linear", "up / down", "head"]],
+    edges: [["m","s1"],["m","s2"],["m","s3"],["s1","e1"],["s2","e2"],["s3","e3"],
+            ["e1","t"],["e2","t"],["e3","t"],["t","a"],["a","h"]] },
+  i3: { nodes: [
+      ["w", 0, 1, "1 window", "14 series", "input"],
+      ["v1", 1, 0, "AAPL view", "AAPL + MAG7 + 6 macro", "input"],
+      ["v2", 1, 1, "…", "7 views", "input"],
+      ["v3", 1, 2, "TSLA view", "TSLA + MAG7 + 6 macro", "input"],
+      ["b", 2, 1, "Idea 2 network", "8 series → tokens", "enc"],
+      ["se", 2, 2.25, "Stock embedding", "7 × 64", "enc"],
+      ["h", 3, 1, "Linear", "this stock up / down", "head"],
+      ["avg", 4, 1, "Average 7 stocks", "index direction", "mix"]],
+    edges: [["w","v1"],["w","v2"],["w","v3"],["v1","b"],["v2","b"],["v3","b"],["se","b"],["b","h"],["h","avg"]] },
+  i4: { nodes: [
+      ["m", 0, 0, "Merged M", "14 × 48 × 48", "input"],
+      ["u", 1, 0, "Upsample", "each → 3 × 112 × 112", "input"],
+      ["r", 2, 0, "ResNet-18", "ImageNet, frozen", "frozen"],
+      ["f", 3, 0, "Concat features", "14 × 512", "mix"],
+      ["h", 4, 0, "Linear / LogReg", "up / down", "head"]],
+    edges: [["m","u"],["u","r"],["r","f"],["f","h"]] },
+  i5: { nodes: [
+      ["s", 0, 0, "Series", "14 × 48", "input"],
+      ["m", 0, 1, "Merged M", "14 × 48 × 48", "input"],
+      ["c1", 1, 0, "Temporal conv ×3", "dilated, → 64", "enc"],
+      ["c2", 1, 1, "2 conv blocks", "→ 64", "enc"],
+      ["f", 2, 0.5, "Concat", "128", "mix"],
+      ["h", 3, 0.5, "Dropout + Linear", "up / down", "head"]],
+    edges: [["s","c1"],["m","c2"],["c1","f"],["c2","f"],["f","h"]] },
+  i6: { nodes: [
+      ["s", 0, 0, "Series flattened", "672 values", "input"],
+      ["m", 0, 1, "Merged M", "14 × 48 × 48", "input"],
+      ["l", 1, 0, "Linear", "= logistic regression", "enc"],
+      ["c", 1, 1, "Small CNN", "last layer starts at 0", "enc"],
+      ["sum", 2, 0.5, "Add logits", "LR + correction", "mix"],
+      ["h", 3, 0.5, "Sigmoid", "P(up)", "head"]],
+    edges: [["s","l"],["m","c"],["l","sum"],["c","sum"],["sum","h"]] },
+};
+
+const W = 136, H = 52, GX = 44, GY = 22, PAD = 8;
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, text) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  return e;
+};
+
+for (const host of document.querySelectorAll(".diagram")) {
+  const spec = SPECS[host.dataset.spec];
+  const pos = {};
+  let maxC = 0, maxR = 0;
+  for (const [id, c, r] of spec.nodes) {
+    pos[id] = { x: PAD + c * (W + GX), y: PAD + r * (H + GY) };
+    maxC = Math.max(maxC, c); maxR = Math.max(maxR, r);
+  }
+  const vw = PAD * 2 + (maxC + 1) * W + maxC * GX, vh = PAD * 2 + (maxR + 1) * H + maxR * GY;
+  const svg = el("svg", { viewBox: `0 0 ${vw} ${vh}`, role: "img", "aria-label": "architecture diagram" });
+  const defs = el("defs", {});
+  const mk = el("marker", { id: "a-" + host.dataset.spec, viewBox: "0 0 10 10", refX: 9, refY: 5,
+                            markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" });
+  mk.append(el("path", { d: "M0 0 L10 5 L0 10 z", fill: "var(--muted)" }));
+  defs.append(mk); svg.append(defs);
+
+  for (const [a, b] of spec.edges) {
+    const p = pos[a], q = pos[b];
+    let x1, y1, x2, y2;
+    if (Math.abs(p.x - q.x) < 1) {             // same column: vertical
+      x1 = x2 = p.x + W / 2;
+      [y1, y2] = q.y > p.y ? [p.y + H, q.y] : [p.y, q.y + H];
+    } else {
+      x1 = p.x + W; y1 = p.y + H / 2; x2 = q.x; y2 = q.y + H / 2;
+    }
+    const mx = (x1 + x2) / 2;
+    const d = Math.abs(p.x - q.x) < 1 ? `M${x1} ${y1} L${x2} ${y2}`
+                                      : `M${x1} ${y1} C${mx} ${y1}, ${mx} ${y2}, ${x2 - 2} ${y2}`;
+    svg.append(el("path", { d, fill: "none", stroke: "var(--muted)", "stroke-width": 1.4,
+                            "marker-end": `url(#a-${host.dataset.spec})` }));
+  }
+  for (const [id, , , label, sub, kind] of spec.nodes) {
+    const { x, y } = pos[id];
+    const g = el("g", {});
+    g.append(el("rect", { x, y, width: W, height: H, rx: 8, fill: `var(--${kind})`,
+                          stroke: `var(--${kind}-ink)`, "stroke-opacity": 0.35 }));
+    g.append(el("text", { x: x + W / 2, y: y + 22, "text-anchor": "middle", "font-size": 13,
+                          "font-weight": 600, fill: `var(--${kind}-ink)` }, label));
+    g.append(el("text", { x: x + W / 2, y: y + 39, "text-anchor": "middle", "font-size": 11,
+                          fill: "var(--muted)" }, sub));
+    svg.append(g);
+  }
+  host.append(svg);
+}
+</script>
+</body>
+</html>
