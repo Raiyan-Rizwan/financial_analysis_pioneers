@@ -27,3 +27,9 @@ results/ablation/*/
 # Editor settings
 .vscode/
 .idea/
+
+# Live training-monitor logs (experiments/accuracy/monitor)
+results/accuracy/progress/
+
+# Test cache
+.pytest_cache/
