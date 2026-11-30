@@ -1,0 +1,193 @@
+   label     linear          image             method   auc  image_auc  dAUC_vs_linear     lo     hi  p_not_better  image_weight  rank_corr
+vol_high         lr              -       linear alone 0.672        NaN             NaN    NaN    NaN           NaN           NaN        NaN
+vol_high         lr            cnn          avg 50/50 0.657      0.559          -0.015 -0.047  0.025         0.727           NaN      0.228
+vol_high         lr            cnn blend (past folds) 0.664      0.559          -0.009 -0.026  0.011         0.780         0.273      0.228
+vol_high         lr            cnn stack (past folds) 0.623      0.559          -0.049 -0.077 -0.022         1.000           NaN      0.228
+vol_high         lr       cnn_gaf3          avg 50/50 0.675      0.604           0.002 -0.035  0.043         0.447           NaN      0.328
+vol_high         lr       cnn_gaf3 blend (past folds) 0.661      0.604          -0.011 -0.039  0.019         0.756         0.373      0.328
+vol_high         lr       cnn_gaf3 stack (past folds) 0.626      0.604          -0.046 -0.077 -0.014         0.998           NaN      0.328
+vol_high         lr         img_vf          avg 50/50 0.650      0.555          -0.023 -0.058  0.012         0.887           NaN      0.170
+vol_high         lr         img_vf blend (past folds) 0.644      0.555          -0.029 -0.059 -0.002         0.981         0.287      0.170
+vol_high         lr         img_vf stack (past folds) 0.620      0.555          -0.053 -0.084 -0.023         1.000           NaN      0.170
+vol_high         lr         img_vm          avg 50/50 0.736      0.720           0.064  0.030  0.098         0.000           NaN      0.442
+vol_high         lr         img_vm blend (past folds) 0.713      0.720           0.040 -0.007  0.084         0.056         0.627      0.442
+vol_high         lr         img_vm stack (past folds) 0.709      0.720           0.036 -0.011  0.085         0.061           NaN      0.442
+vol_high         lr     img_vm_auc          avg 50/50 0.718      0.692           0.046  0.013  0.081         0.005           NaN      0.401
+vol_high         lr     img_vm_auc blend (past folds) 0.712      0.692           0.040  0.014  0.065         0.000         0.367      0.401
+vol_high         lr     img_vm_auc stack (past folds) 0.656      0.692          -0.016 -0.062  0.021         0.822           NaN      0.401
+vol_high         lr   img_vm24_auc          avg 50/50 0.703      0.669           0.031 -0.002  0.066         0.028           NaN      0.469
+vol_high         lr   img_vm24_auc blend (past folds) 0.693      0.669           0.021 -0.002  0.044         0.036         0.327      0.469
+vol_high         lr   img_vm24_auc stack (past folds) 0.664      0.669          -0.008 -0.048  0.027         0.692           NaN      0.469
+vol_high         lr        img_ens          avg 50/50 0.727      0.715           0.055  0.026  0.084         0.000           NaN      0.493
+vol_high         lr        img_ens blend (past folds) 0.714      0.715           0.041  0.004  0.075         0.009         0.600      0.493
+vol_high         lr        img_ens stack (past folds) 0.711      0.715           0.039  0.001  0.074         0.020           NaN      0.493
+vol_high      lr_vm              -       linear alone 0.742        NaN             NaN    NaN    NaN           NaN           NaN        NaN
+vol_high      lr_vm            cnn          avg 50/50 0.713      0.559          -0.029 -0.053 -0.000         0.975           NaN      0.285
+vol_high      lr_vm            cnn blend (past folds) 0.738      0.559          -0.004 -0.008  0.001         0.944         0.073      0.285
+vol_high      lr_vm            cnn stack (past folds) 0.710      0.559          -0.032 -0.053 -0.013         1.000           NaN      0.285
+vol_high      lr_vm       cnn_gaf3          avg 50/50 0.730      0.604          -0.012 -0.044  0.020         0.737           NaN      0.243
+vol_high      lr_vm       cnn_gaf3 blend (past folds) 0.743      0.604           0.001 -0.010  0.014         0.419         0.193      0.243
+vol_high      lr_vm       cnn_gaf3 stack (past folds) 0.721      0.604          -0.022 -0.040 -0.003         0.988           NaN      0.243
+vol_high      lr_vm         img_vf          avg 50/50 0.699      0.555          -0.043 -0.072 -0.015         1.000           NaN      0.219
+vol_high      lr_vm         img_vf blend (past folds) 0.731      0.555          -0.011 -0.023 -0.000         0.978         0.133      0.219
+vol_high      lr_vm         img_vf stack (past folds) 0.707      0.555          -0.035 -0.069 -0.010         1.000           NaN      0.219
+vol_high      lr_vm         img_vm          avg 50/50 0.751      0.720           0.009 -0.011  0.027         0.200           NaN      0.711
+vol_high      lr_vm         img_vm blend (past folds) 0.740      0.720          -0.002 -0.021  0.016         0.609         0.420      0.711
+vol_high      lr_vm         img_vm stack (past folds) 0.727      0.720          -0.015 -0.046  0.011         0.860           NaN      0.711
+vol_high      lr_vm     img_vm_auc          avg 50/50 0.739      0.692          -0.003 -0.026  0.020         0.551           NaN      0.685
+vol_high      lr_vm     img_vm_auc blend (past folds) 0.746      0.692           0.004 -0.003  0.010         0.162         0.173      0.685
+vol_high      lr_vm     img_vm_auc stack (past folds) 0.727      0.692          -0.016 -0.028 -0.005         0.996           NaN      0.685
+vol_high      lr_vm   img_vm24_auc          avg 50/50 0.726      0.669          -0.016 -0.040  0.008         0.910           NaN      0.709
+vol_high      lr_vm   img_vm24_auc blend (past folds) 0.741      0.669          -0.001 -0.009  0.006         0.674         0.147      0.709
+vol_high      lr_vm   img_vm24_auc stack (past folds) 0.725      0.669          -0.017 -0.033 -0.003         0.989           NaN      0.709
+vol_high      lr_vm        img_ens          avg 50/50 0.756      0.715           0.013 -0.002  0.029         0.050           NaN      0.702
+vol_high      lr_vm        img_ens blend (past folds) 0.750      0.715           0.008 -0.004  0.021         0.114         0.367      0.702
+vol_high      lr_vm        img_ens stack (past folds) 0.738      0.715          -0.004 -0.022  0.013         0.700           NaN      0.702
+vol_high lr_vf_last              -       linear alone 0.765        NaN             NaN    NaN    NaN           NaN           NaN        NaN
+vol_high lr_vf_last            cnn          avg 50/50 0.724      0.559          -0.040 -0.062 -0.010         0.999           NaN      0.263
+vol_high lr_vf_last            cnn blend (past folds) 0.765      0.559           0.000  0.000  0.000         1.000         0.000      0.263
+vol_high lr_vf_last            cnn stack (past folds) 0.754      0.559          -0.011 -0.021 -0.002         0.991           NaN      0.263
+vol_high lr_vf_last       cnn_gaf3          avg 50/50 0.735      0.604          -0.030 -0.060  0.000         0.972           NaN      0.306
+vol_high lr_vf_last       cnn_gaf3 blend (past folds) 0.765      0.604           0.000  0.000  0.000         1.000         0.000      0.306
+vol_high lr_vf_last       cnn_gaf3 stack (past folds) 0.755      0.604          -0.009 -0.017 -0.002         0.997           NaN      0.306
+vol_high lr_vf_last         img_vf          avg 50/50 0.712      0.555          -0.052 -0.082 -0.024         1.000           NaN      0.218
+vol_high lr_vf_last         img_vf blend (past folds) 0.763      0.555          -0.001 -0.003 -0.000         0.979         0.013      0.218
+vol_high lr_vf_last         img_vf stack (past folds) 0.758      0.555          -0.007 -0.013 -0.001         0.992           NaN      0.218
+vol_high lr_vf_last         img_vm          avg 50/50 0.761      0.720          -0.004 -0.025  0.016         0.674           NaN      0.706
+vol_high lr_vf_last         img_vm blend (past folds) 0.763      0.720          -0.001 -0.013  0.008         0.622         0.153      0.706
+vol_high lr_vf_last         img_vm stack (past folds) 0.758      0.720          -0.007 -0.025  0.008         0.804           NaN      0.706
+vol_high lr_vf_last     img_vm_auc          avg 50/50 0.754      0.692          -0.010 -0.031  0.013         0.775           NaN      0.602
+vol_high lr_vf_last     img_vm_auc blend (past folds) 0.765      0.692          -0.000 -0.002  0.002         0.602         0.033      0.602
+vol_high lr_vf_last     img_vm_auc stack (past folds) 0.759      0.692          -0.006 -0.013  0.000         0.971           NaN      0.602
+vol_high lr_vf_last   img_vm24_auc          avg 50/50 0.745      0.669          -0.019 -0.044  0.006         0.926           NaN      0.559
+vol_high lr_vf_last   img_vm24_auc blend (past folds) 0.764      0.669          -0.001 -0.003  0.002         0.703         0.040      0.559
+vol_high lr_vf_last   img_vm24_auc stack (past folds) 0.754      0.669          -0.010 -0.021 -0.001         0.985           NaN      0.559
+vol_high lr_vf_last        img_ens          avg 50/50 0.767      0.715           0.002 -0.014  0.019         0.396           NaN      0.696
+vol_high lr_vf_last        img_ens blend (past folds) 0.765      0.715           0.000 -0.003  0.003         0.480         0.067      0.696
+vol_high lr_vf_last        img_ens stack (past folds) 0.759      0.715          -0.005 -0.018  0.006         0.833           NaN      0.696
+vol_high    lr_feat              -       linear alone 0.726        NaN             NaN    NaN    NaN           NaN           NaN        NaN
+vol_high    lr_feat            cnn          avg 50/50 0.707      0.559          -0.019 -0.045  0.013         0.826           NaN      0.159
+vol_high    lr_feat            cnn blend (past folds) 0.720      0.559          -0.005 -0.017  0.009         0.761         0.240      0.159
+vol_high    lr_feat            cnn stack (past folds) 0.695      0.559          -0.031 -0.050 -0.013         1.000           NaN      0.159
+vol_high    lr_feat       cnn_gaf3          avg 50/50 0.715      0.604          -0.011 -0.043  0.026         0.692           NaN      0.261
+vol_high    lr_feat       cnn_gaf3 blend (past folds) 0.724      0.604          -0.001 -0.018  0.018         0.540         0.273      0.261
+vol_high    lr_feat       cnn_gaf3 stack (past folds) 0.697      0.604          -0.029 -0.053 -0.004         0.987           NaN      0.261
+vol_high    lr_feat         img_vf          avg 50/50 0.687      0.555          -0.038 -0.065 -0.013         1.000           NaN      0.347
+vol_high    lr_feat         img_vf blend (past folds) 0.713      0.555          -0.012 -0.025 -0.001         0.983         0.193      0.347
+vol_high    lr_feat         img_vf stack (past folds) 0.689      0.555          -0.037 -0.065 -0.016         1.000           NaN      0.347
+vol_high    lr_feat         img_vm          avg 50/50 0.756      0.720           0.031  0.005  0.053         0.004           NaN      0.515
+vol_high    lr_feat         img_vm blend (past folds) 0.745      0.720           0.019 -0.003  0.040         0.046         0.420      0.515
+vol_high    lr_feat         img_vm stack (past folds) 0.737      0.720           0.012 -0.016  0.037         0.256           NaN      0.515
+vol_high    lr_feat     img_vm_auc          avg 50/50 0.763      0.692           0.038  0.009  0.069         0.002           NaN      0.276
+vol_high    lr_feat     img_vm_auc blend (past folds) 0.746      0.692           0.020  0.006  0.035         0.001         0.300      0.276
+vol_high    lr_feat     img_vm_auc stack (past folds) 0.749      0.692           0.023  0.004  0.042         0.005           NaN      0.276
+vol_high    lr_feat   img_vm24_auc          avg 50/50 0.744      0.669           0.018 -0.011  0.050         0.123           NaN      0.328
+vol_high    lr_feat   img_vm24_auc blend (past folds) 0.735      0.669           0.010 -0.004  0.024         0.099         0.267      0.328
+vol_high    lr_feat   img_vm24_auc stack (past folds) 0.720      0.669          -0.006 -0.032  0.018         0.730           NaN      0.328
+vol_high    lr_feat        img_ens          avg 50/50 0.761      0.715           0.036  0.014  0.059         0.000           NaN      0.435
+vol_high    lr_feat        img_ens blend (past folds) 0.747      0.715           0.022  0.004  0.040         0.002         0.387      0.435
+vol_high    lr_feat        img_ens stack (past folds) 0.749      0.715           0.023 -0.002  0.049         0.038           NaN      0.435
+vol_high    ens_lin              -       linear alone 0.768        NaN             NaN    NaN    NaN           NaN           NaN        NaN
+vol_high    ens_lin            cnn          avg 50/50 0.724      0.559          -0.043 -0.069 -0.012         0.998           NaN      0.256
+vol_high    ens_lin            cnn blend (past folds) 0.768      0.559           0.000  0.000  0.000         1.000         0.000      0.256
+vol_high    ens_lin            cnn stack (past folds) 0.754      0.559          -0.014 -0.024 -0.004         0.999           NaN      0.256
+vol_high    ens_lin       cnn_gaf3          avg 50/50 0.735      0.604          -0.032 -0.062  0.002         0.966           NaN      0.303
+vol_high    ens_lin       cnn_gaf3 blend (past folds) 0.768      0.604           0.000  0.000  0.000         1.000         0.000      0.303
+vol_high    ens_lin       cnn_gaf3 stack (past folds) 0.755      0.604          -0.013 -0.024 -0.001         0.980           NaN      0.303
+vol_high    ens_lin         img_vf          avg 50/50 0.702      0.555          -0.065 -0.095 -0.039         1.000           NaN      0.340
+vol_high    ens_lin         img_vf blend (past folds) 0.767      0.555          -0.001 -0.003  0.001         0.910         0.007      0.340
+vol_high    ens_lin         img_vf stack (past folds) 0.759      0.555          -0.008 -0.017  0.000         0.968           NaN      0.340
+vol_high    ens_lin         img_vm          avg 50/50 0.767      0.720          -0.001 -0.023  0.020         0.585           NaN      0.675
+vol_high    ens_lin         img_vm blend (past folds) 0.767      0.720          -0.001 -0.012  0.010         0.599         0.200      0.675
+vol_high    ens_lin         img_vm stack (past folds) 0.763      0.720          -0.005 -0.023  0.013         0.730           NaN      0.675
+vol_high    ens_lin     img_vm_auc          avg 50/50 0.763      0.692          -0.004 -0.027  0.021         0.603           NaN      0.515
+vol_high    ens_lin     img_vm_auc blend (past folds) 0.769      0.692           0.001 -0.003  0.005         0.341         0.087      0.515
+vol_high    ens_lin     img_vm_auc stack (past folds) 0.769      0.692           0.002 -0.008  0.012         0.390           NaN      0.515
+vol_high    ens_lin   img_vm24_auc          avg 50/50 0.747      0.669          -0.021 -0.047  0.006         0.940           NaN      0.544
+vol_high    ens_lin   img_vm24_auc blend (past folds) 0.765      0.669          -0.002 -0.005  0.001         0.939         0.040      0.544
+vol_high    ens_lin   img_vm24_auc stack (past folds) 0.758      0.669          -0.010 -0.019 -0.001         0.984           NaN      0.544
+vol_high    ens_lin        img_ens          avg 50/50 0.773      0.715           0.006 -0.011  0.025         0.277           NaN      0.633
+vol_high    ens_lin        img_ens blend (past folds) 0.767      0.715          -0.000 -0.005  0.004         0.556         0.100      0.633
+vol_high    ens_lin        img_ens stack (past folds) 0.771      0.715           0.004 -0.010  0.019         0.344           NaN      0.633
+vol_high lr_vf_last     img_vf_hyb        joint model 0.588        NaN          -0.177 -0.243 -0.115         1.000           NaN        NaN
+vol_high lr_vf_last img_vf_hyb_auc        joint model 0.590        NaN          -0.175 -0.244 -0.105         1.000           NaN        NaN
+vol_high lr_vf_last   img_vf_resid        joint model 0.697        NaN          -0.067 -0.109 -0.028         1.000         0.760        NaN
+vol_high lr_vf_last img_vf24_resid        joint model 0.702        NaN          -0.063 -0.106 -0.023         1.000         0.707        NaN
+vol_high      lr_vm   img_vm_resid        joint model 0.734        NaN          -0.009 -0.039  0.025         0.651         0.707        NaN
+      up         lr              -       linear alone 0.508        NaN             NaN    NaN    NaN           NaN           NaN        NaN
+      up         lr            cnn          avg 50/50 0.516      0.505           0.008 -0.028  0.044         0.298           NaN     -0.271
+      up         lr            cnn blend (past folds) 0.500      0.505          -0.008 -0.074  0.054         0.599         0.567     -0.271
+      up         lr            cnn stack (past folds) 0.467      0.505          -0.041 -0.133  0.037         0.852           NaN     -0.271
+      up         lr       cnn_gaf3          avg 50/50 0.491      0.492          -0.017 -0.051  0.017         0.826           NaN      0.111
+      up         lr       cnn_gaf3 blend (past folds) 0.499      0.492          -0.009 -0.051  0.035         0.656         0.547      0.111
+      up         lr       cnn_gaf3 stack (past folds) 0.469      0.492          -0.039 -0.130  0.041         0.850           NaN      0.111
+      up         lr         img_vm          avg 50/50 0.513      0.508           0.005 -0.025  0.035         0.360           NaN     -0.079
+      up         lr         img_vm blend (past folds) 0.513      0.508           0.005 -0.062  0.072         0.486         0.733     -0.079
+      up         lr         img_vm stack (past folds) 0.464      0.508          -0.045 -0.134  0.035         0.862           NaN     -0.079
+      up         lr     img_vm_auc          avg 50/50 0.487      0.435          -0.022 -0.054  0.012         0.891           NaN      0.165
+      up         lr     img_vm_auc blend (past folds) 0.505      0.435          -0.004 -0.032  0.021         0.671         0.373      0.165
+      up         lr     img_vm_auc stack (past folds) 0.484      0.435          -0.024 -0.110  0.055         0.758           NaN      0.165
+      up         lr   img_vm24_auc          avg 50/50 0.496      0.457          -0.012 -0.044  0.019         0.777           NaN      0.080
+      up         lr   img_vm24_auc blend (past folds) 0.499      0.457          -0.009 -0.049  0.026         0.751         0.500      0.080
+      up         lr   img_vm24_auc stack (past folds) 0.488      0.457          -0.020 -0.109  0.058         0.712           NaN      0.080
+      up         lr        img_ens          avg 50/50 0.496      0.474          -0.012 -0.042  0.017         0.777           NaN      0.092
+      up         lr        img_ens blend (past folds) 0.498      0.474          -0.011 -0.066  0.045         0.679         0.680      0.092
+      up         lr        img_ens stack (past folds) 0.471      0.474          -0.038 -0.127  0.040         0.849           NaN      0.092
+      up      lr_vm              -       linear alone 0.456        NaN             NaN    NaN    NaN           NaN           NaN        NaN
+      up      lr_vm            cnn          avg 50/50 0.481      0.505           0.025 -0.052  0.098         0.238           NaN     -0.204
+      up      lr_vm            cnn blend (past folds) 0.445      0.505          -0.011 -0.081  0.050         0.619         0.373     -0.204
+      up      lr_vm            cnn stack (past folds) 0.471      0.505           0.015 -0.061  0.097         0.344           NaN     -0.204
+      up      lr_vm       cnn_gaf3          avg 50/50 0.474      0.492           0.019 -0.030  0.069         0.211           NaN      0.178
+      up      lr_vm       cnn_gaf3 blend (past folds) 0.455      0.492          -0.000 -0.023  0.022         0.479         0.160      0.178
+      up      lr_vm       cnn_gaf3 stack (past folds) 0.473      0.492           0.017 -0.058  0.102         0.321           NaN      0.178
+      up      lr_vm         img_vm          avg 50/50 0.490      0.508           0.034 -0.006  0.080         0.053           NaN      0.189
+      up      lr_vm         img_vm blend (past folds) 0.468      0.508           0.013 -0.031  0.058         0.318         0.493      0.189
+      up      lr_vm         img_vm stack (past folds) 0.470      0.508           0.015 -0.058  0.098         0.347           NaN      0.189
+      up      lr_vm     img_vm_auc          avg 50/50 0.440      0.435          -0.016 -0.062  0.035         0.737           NaN      0.288
+      up      lr_vm     img_vm_auc blend (past folds) 0.456      0.435           0.000  0.000  0.000         1.000         0.000      0.288
+      up      lr_vm     img_vm_auc stack (past folds) 0.477      0.435           0.021 -0.053  0.103         0.287           NaN      0.288
+      up      lr_vm   img_vm24_auc          avg 50/50 0.458      0.457           0.002 -0.049  0.051         0.480           NaN      0.171
+      up      lr_vm   img_vm24_auc blend (past folds) 0.457      0.457           0.002 -0.005  0.006         0.374         0.027      0.171
+      up      lr_vm   img_vm24_auc stack (past folds) 0.481      0.457           0.025 -0.049  0.105         0.241           NaN      0.171
+      up      lr_vm        img_ens          avg 50/50 0.461      0.474           0.005 -0.035  0.052         0.389           NaN      0.259
+      up      lr_vm        img_ens blend (past folds) 0.458      0.474           0.003 -0.017  0.023         0.404         0.180      0.259
+      up      lr_vm        img_ens stack (past folds) 0.474      0.474           0.019 -0.058  0.104         0.308           NaN      0.259
+      up lr_vf_last              -       linear alone 0.457        NaN             NaN    NaN    NaN           NaN           NaN        NaN
+      up lr_vf_last            cnn          avg 50/50 0.489      0.505           0.032 -0.039  0.105         0.177           NaN     -0.080
+      up lr_vf_last            cnn blend (past folds) 0.432      0.505          -0.025 -0.070  0.013         0.884         0.220     -0.080
+      up lr_vf_last            cnn stack (past folds) 0.475      0.505           0.017 -0.043  0.087         0.272           NaN     -0.080
+      up lr_vf_last       cnn_gaf3          avg 50/50 0.484      0.492           0.026 -0.018  0.082         0.127           NaN      0.341
+      up lr_vf_last       cnn_gaf3 blend (past folds) 0.455      0.492          -0.002 -0.008  0.002         0.824         0.013      0.341
+      up lr_vf_last       cnn_gaf3 stack (past folds) 0.469      0.492           0.012 -0.047  0.079         0.338           NaN      0.341
+      up lr_vf_last         img_vm          avg 50/50 0.481      0.508           0.024 -0.031  0.079         0.175           NaN      0.058
+      up lr_vf_last         img_vm blend (past folds) 0.464      0.508           0.006 -0.031  0.044         0.376         0.240      0.058
+      up lr_vf_last         img_vm stack (past folds) 0.465      0.508           0.007 -0.051  0.075         0.380           NaN      0.058
+      up lr_vf_last     img_vm_auc          avg 50/50 0.429      0.435          -0.028 -0.079  0.018         0.893           NaN      0.319
+      up lr_vf_last     img_vm_auc blend (past folds) 0.457      0.435           0.000  0.000  0.000         1.000         0.000      0.319
+      up lr_vf_last     img_vm_auc stack (past folds) 0.474      0.435           0.016 -0.043  0.084         0.293           NaN      0.319
+      up lr_vf_last   img_vm24_auc          avg 50/50 0.448      0.457          -0.010 -0.063  0.039         0.643           NaN      0.215
+      up lr_vf_last   img_vm24_auc blend (past folds) 0.457      0.457           0.000  0.000  0.000         1.000         0.000      0.215
+      up lr_vf_last   img_vm24_auc stack (past folds) 0.479      0.457           0.021 -0.041  0.087         0.230           NaN      0.215
+      up lr_vf_last        img_ens          avg 50/50 0.460      0.474           0.002 -0.043  0.048         0.426           NaN      0.319
+      up lr_vf_last        img_ens blend (past folds) 0.453      0.474          -0.005 -0.011  0.001         0.963         0.020      0.319
+      up lr_vf_last        img_ens stack (past folds) 0.472      0.474           0.014 -0.044  0.081         0.307           NaN      0.319
+      up    lr_feat              -       linear alone 0.463        NaN             NaN    NaN    NaN           NaN           NaN        NaN
+      up    lr_feat            cnn          avg 50/50 0.450      0.505          -0.012 -0.062  0.034         0.677           NaN     -0.169
+      up    lr_feat            cnn blend (past folds) 0.428      0.505          -0.035 -0.081  0.009         0.933         0.513     -0.169
+      up    lr_feat            cnn stack (past folds) 0.526      0.505           0.063 -0.012  0.152         0.060           NaN     -0.169
+      up    lr_feat       cnn_gaf3          avg 50/50 0.456      0.492          -0.007 -0.046  0.033         0.589           NaN      0.023
+      up    lr_feat       cnn_gaf3 blend (past folds) 0.466      0.492           0.004 -0.035  0.045         0.413         0.400      0.023
+      up    lr_feat       cnn_gaf3 stack (past folds) 0.522      0.492           0.059 -0.016  0.145         0.061           NaN      0.023
+      up    lr_feat         img_vm          avg 50/50 0.454      0.508          -0.009 -0.038  0.022         0.685           NaN     -0.013
+      up    lr_feat         img_vm blend (past folds) 0.463      0.508           0.001 -0.042  0.046         0.509         0.560     -0.013
+      up    lr_feat         img_vm stack (past folds) 0.507      0.508           0.044 -0.031  0.132         0.122           NaN     -0.013
+      up    lr_feat     img_vm_auc          avg 50/50 0.436      0.435          -0.026 -0.062  0.013         0.890           NaN      0.197
+      up    lr_feat     img_vm_auc blend (past folds) 0.447      0.435          -0.016 -0.048  0.013         0.860         0.340      0.197
+      up    lr_feat     img_vm_auc stack (past folds) 0.527      0.435           0.064 -0.009  0.146         0.041           NaN      0.197
+      up    lr_feat   img_vm24_auc          avg 50/50 0.446      0.457          -0.017 -0.053  0.020         0.789           NaN      0.115
+      up    lr_feat   img_vm24_auc blend (past folds) 0.464      0.457           0.001 -0.034  0.033         0.490         0.440      0.115
+      up    lr_feat   img_vm24_auc stack (past folds) 0.521      0.457           0.059 -0.017  0.144         0.059           NaN      0.115
+      up    lr_feat        img_ens          avg 50/50 0.446      0.474          -0.017 -0.049  0.018         0.814           NaN      0.069
+      up    lr_feat        img_ens blend (past folds) 0.456      0.474          -0.007 -0.050  0.038         0.606         0.520      0.069
+      up    lr_feat        img_ens stack (past folds) 0.529      0.474           0.067 -0.008  0.151         0.038           NaN      0.069
+      up      lr_vm   img_vm_resid        joint model 0.475        NaN           0.019 -0.025  0.068         0.195         0.747        NaN

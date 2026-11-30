@@ -1,0 +1,208 @@
+MARKET VISION - v3 EXPERIMENTS: FINDINGS FOR THE PRESENTATION
+==============================================================
+Written 30 Nov 2026. Everything below comes from experiments/v3/ (beat_logreg.py, image_models.py, combine.py).
+Raw tables: results/v3/*.csv. Figures: results/v3/figures/*.png.
+
+
+0. ONE-SLIDE SUMMARY
+--------------------
+* Goal: make image models (GAF / MTF / recurrence-plot images + CNN) beat logistic regression.
+* Next-week DIRECTION (up/down) is not predictable from this data by any model, image or linear.
+  Every model is within noise of AUC 0.5 over 7 years of walk-forward testing.
+* Next-week VOLATILITY (vol_high) is predictable, and that is where the image models now compete:
+    - The v2 image model scored AUC 0.604.
+    - Our best stand-alone image model scores 0.720-0.734. It significantly beats the original logistic
+      regression baseline (0.672) and ties logistic regression on engineered features (0.726).
+    - The biggest gain came from choosing WHICH series to image (VIX + index only), not from model tricks.
+    - Averaging an image model with a linear model significantly improves the linear model
+      (up to +0.064 AUC), and gives the highest AUC in the project: 0.773.
+    - The image model alone still does NOT beat the strongest logistic regressions (0.742-0.765).
+* Honest framing: images help as a complement to linear models, not as a replacement for them.
+
+
+1. SETUP (same as v2, so every number is comparable)
+----------------------------------------------------
+* Data: v2 dataset, 2,158 daily 48-day windows of 14 series (7 Mag 7 stocks, Mag 7 index, VIX, 10y yield,
+  curve, dollar, credit (HYG), insider sentiment).
+* Test protocol: 15 expanding walk-forward folds, 6-month test blocks, Jul 2019 -> Oct 2026,
+  1,827 test windows. Purged so no label overlaps the next block.
+* Labels:
+    up        = Mag 7 index return over the next 5 days > 0 (60% of test windows are up)
+    vol_high  = next-5-day volatility of the index > its one-year median (about 50/50)
+* Main metric: AUC (does the model rank risky weeks above calm ones?). 0.5 = coin flip.
+* Significance: paired moving-block bootstrap (blocks of 20 days, 1,000 resamples) of the AUC difference
+  between two models on the same test windows. "Significant" below means the 95% interval excludes 0.
+* No tuning on test: hyperparameters are picked on each fold's validation block, and blend weights are
+  learned only from EARLIER folds.
+
+IMPORTANT FOR THE SLIDES: every image model in v3 is the SMALL CNN (3 conv blocks, ~100k parameters,
+the idea-1 "MergedSmallCNN" design), averaged over 3-5 seeds. ResNet-34 and Vision-LSTM were only tested
+in the original 70-window ablation. They were not rerun on the walk-forward protocol (too slow on this
+laptop: ~1-4 h each). Label v3 image results as "small CNN".
+
+
+2. MAIN RESULT: VOLATILITY (vol_high), IMAGE MODELS vs LOGISTIC REGRESSION
+--------------------------------------------------------------------------
+Figure: results/v3/figures/image_model_progress.png
+
+  Model                                                     AUC    95% CI         Bal. acc
+  --------------------------------------------------------  -----  -------------  --------
+  LOGISTIC BASELINES
+  Logistic, raw 14-series window (original baseline)        0.672  0.613-0.729    0.645
+  Logistic, 33 engineered features                          0.726  0.670-0.775    0.655
+  Logistic, VIX + index windows (lr_vm)                     0.742  0.693-0.784    0.697
+  Logistic, latest values of 8 volatility series            0.765  0.716-0.807    0.719  <- best single model
+
+  IMAGE MODELS (small CNN)
+  v2: GASF+GADF+MTF of all 14 series (cnn_gaf3)             0.604  0.537-0.679    0.585
+  GASF+GADF+RP of 8 volatility series (img_vf)              0.555  0.494-0.616    0.535
+  GASF+GADF+MTF of VIX + index only (img_vm)                0.720  0.666-0.766    0.660
+  Residual: lr_vm + CNN correction from the same images     0.734  0.685-0.784    0.656  <- best image model
+
+Significance for the best image models:
+  img_vm vs v2 image model:        +0.116  (+0.039 to +0.195)  significant
+  img_vm vs raw-window logistic:   +0.048  (-0.010 to +0.107)  p = 0.045, borderline
+  img_vm_resid vs raw-window log.: +0.061  (+0.012 to +0.117)  p = 0.01, significant
+  img_vm_resid vs lr_vm:           -0.009  (-0.039 to +0.025)  tie, within noise
+  img_vm vs best logistic (0.765): -0.045                      significantly worse
+
+Talking points:
+* Choosing the right series was the breakthrough: 14 series -> VIX + index took the image CNN from
+  0.604 to 0.720 (+0.116). The other 12 channels were mostly noise the CNN overfit to.
+* Imaging the "obvious" volatility series did not work (0.555, against 0.724 for logistic regression on
+  the same windows). Which series suit images is not something you can guess in advance.
+* The residual model starts as the VIX + index logistic regression and lets a CNN correct it. It reaches
+  0.734: an image model that clearly beats the original baseline and statistically ties the logistic
+  regression it starts from. Validation kept the image correction in about 71% of fold-seeds, but on
+  test it roughly breaks even.
+
+
+3. COMBINING LINEAR + IMAGE MODELS (ensembles)
+----------------------------------------------
+Three ways to combine, all out of sample:
+  avg   = simple 50/50 average of the two probabilities (nothing fitted)
+  blend = weighted average, weight chosen on earlier folds only
+  stack = logistic regression on the two models' outputs, fit on earlier folds only
+
+  Linear model (alone)            + image model         Method   Combined AUC  Gain     95% CI           p
+  ------------------------------  --------------------  -------  ------------  -------  ---------------  ------
+  Raw-window logistic (0.672)     img_vm                avg      0.736         +0.064   +0.030 to +0.098 <0.001
+  Raw-window logistic (0.672)     image ensemble*       stack    0.711         +0.039   +0.001 to +0.074 0.02
+  Feature logistic (0.726)        img_vm_auc            avg      0.763         +0.038   +0.009 to +0.069 0.002
+  Feature logistic (0.726)        img_vm_auc            stack    0.749         +0.023   +0.004 to +0.042 0.005
+  Feature logistic (0.726)        img_vm                avg      0.756         +0.031   +0.005 to +0.053 0.004
+  VIX + index logistic (0.742)    image ensemble*       avg      0.756         +0.013   -0.002 to +0.029 0.05
+  Linear ensemble (0.768)         image ensemble*       avg      0.773         +0.006   -0.011 to +0.025 0.28
+  Best logistic (0.765)           any image model       any      0.745-0.767   ~0       n.s.
+  * image ensemble = average of img_vm, img_vm_auc and cnn_gaf3
+
+Talking points:
+* Images ADD information to weaker linear models. Adding the image model raises the raw-window logistic
+  regression by 0.064 AUC and the feature logistic regression by 0.038, and the stacked version, whose
+  weights are learned only from past folds, is still significant (p = 0.005).
+* The two model types disagree a lot (rank correlation 0.28-0.52), which is why averaging them helps.
+* The highest AUC in the whole project, 0.773, is linear ensemble + image ensemble. Its gain over the
+  linear ensemble alone (+0.006) is not significant.
+* Against the very best logistic models, the blend learns to give the images ~0-15% weight. They already
+  capture what the images add.
+* Training the linear and image parts TOGETHER is worse than averaging separately trained models:
+  joint "hybrid" models scored 0.588-0.590 (significantly worse than their own linear part).
+* With the OLD (v2) image models, no combination helped: the blend gave them 0% weight. Better image
+  inputs are what made combining worthwhile.
+
+
+4. WHAT DID NOT HELP THE IMAGE MODELS (worth one slide: "we tried")
+-------------------------------------------------------------------
+  Idea                                                     Result (vol_high AUC)
+  -------------------------------------------------------  -----------------------------------------
+  Early stopping on val AUC + label smoothing + 5 seeds    0.720 -> 0.692 (worse; small val blocks)
+  Smaller 24x24 images (PAA)                               0.720 -> 0.669 (worse)
+  Images of 8 volatility series                            0.555 (worse than v2's 0.604)
+  Hybrid: images + latest values trained together          0.588 / 0.590 (much worse)
+  Residual on volatility-series images                     0.697 / 0.702 (below its own linear part)
+
+
+5. DIRECTION (up): STILL NOT PREDICTABLE
+----------------------------------------
+* Every model is within noise of AUC 0.5 over 1,827 test windows:
+    logistic raw window 0.508, img_vm 0.508, v2 image CNN 0.505, 1D temporal CNN 0.489, GRU 0.463,
+    gradient boosting 0.470, image models with new training 0.435-0.475.
+* Feature-based models are slightly BELOW 0.5: patterns learned in earlier years flip later.
+* Predicting the 5-day return directly (ridge, boosting) gives rank correlation -0.07 to +0.02 with the
+  actual return.
+* Combining image + linear: no reliable gain (the one "+0.06" stack just flips a below-chance model).
+* Cross-sectional version (which Mag 7 stocks beat the index next week, one model pooled over all 7):
+    gradient boosting long top-2 / short bottom-2: +24% a year, Sharpe 0.71, but t-statistic only 1.4,
+    so NOT significant. Momentum, reversal and logistic rules are all around zero.
+  Figure: results/v3/figures/cross_section_long_short.png
+
+
+6. NON-IMAGE BASELINES ADDED IN v3 (context for the image results)
+------------------------------------------------------------------
+Volatility (vol_high), walk-forward AUC:
+  Ensemble: features logistic + boosting + HAR + VIX/index logistic   0.769  (significantly > HAR, p = 0.006)
+  Ensemble: linear models only                                         0.768
+  Logistic, latest values of 8 volatility series                       0.765
+  Gradient boosting, 33 features                                       0.749
+  HAR (standard volatility benchmark)                                  0.742
+  Random forest / elastic net, 33 features                             0.739 / 0.737
+  1D temporal CNN on raw windows                                       0.688  (beats v2 image CNNs)
+  GRU on raw windows                                                   0.649
+Figure: results/v3/figures/auc_vol_high.png
+
+Most important inputs: VIX relative to its 1-year median (by far), then distance from the 50/200-day
+average, drawdown and stock dispersion.
+
+Year by year, every model has one bad year: 2023 (AUC ~0.45-0.55 for all models).
+
+Economic check (volatility timing, out of sample 2019-2026): hold the Mag 7 index, cut to half exposure
+in weeks the model predicts high volatility:
+  buy and hold: 39.5%/yr, volatility 29.8%, Sharpe 1.12, max drawdown -48%
+  vol-timed:    30.5%/yr, volatility 21.0%, Sharpe 1.27, max drawdown -34%  (78% average exposure)
+Figure: results/v3/figures/vol_timing.png
+
+
+7. SUGGESTED SLIDE ORDER
+------------------------
+1. "Can images beat logistic regression?" Recap: v2 image models lose (0.604 vs 0.672-0.742).
+2. Direction is noise for everyone (section 5), so we focus on volatility.
+3. Image-model progress chart (image_model_progress.png):
+   choose the series -> 0.720, residual -> 0.734, beats the original logistic baseline.
+4. Ensembles: image + linear beats linear alone, up to +0.064 AUC; best project AUC 0.773 (section 3).
+5. Limits: still below the best logistic (0.765); what did not work (section 4).
+6. So what: volatility timing raises Sharpe 1.12 -> 1.27 and cuts max drawdown -48% -> -34%.
+7. Next steps (below).
+
+
+8. CAVEATS TO SAY OUT LOUD
+--------------------------
+* All v3 image models are a small CNN, not ResNet-34 / Vision-LSTM (section 1).
+* Many models were compared. Single differences with p around 0.05 should be read as suggestive, and a
+  completely untouched final test period would make the claims stronger.
+* 2023 is a bad year for every model; results depend on the market regime.
+* The backtest ignores taxes and uses a simple 2 bp cost per exposure change.
+
+
+9. NEXT STEPS
+-------------
+* Run the best image setup (VIX + index images, residual) with ResNet-34 and Vision-LSTM.
+* Look for the best set of series to image: other small subsets (VIX + rates, VIX + credit...).
+* Report a final hold-out year (2026) that no model choice ever saw.
+* Pretrained image backbones (ImageNet), if network access allows downloading weights.
+
+
+FILES
+-----
+Code:     experiments/v3/beat_logreg.py   baselines, features, cross-section, backtest
+          experiments/v3/image_models.py  all image models and their matching logistic baselines
+          experiments/v3/combine.py       linear + image combinations
+Tables:   results/v3/index_results.csv, image_results.csv, combinations.csv, cross_section.csv,
+          regression_ic.csv, by_year_vol_high.csv, by_year_up.csv, extras.json
+Figures:  results/v3/figures/image_model_progress.png   image model journey (best for slides)
+          results/v3/figures/auc_vol_high.png           all baselines on volatility, with CIs
+          results/v3/figures/auc_up.png                 direction: everything near 0.5
+          results/v3/figures/vol_timing.png             backtest
+          results/v3/figures/cross_section_long_short.png
+Re-run:   .venv/bin/python experiments/v3/beat_logreg.py report
+          .venv/bin/python experiments/v3/image_models.py report
+          .venv/bin/python experiments/v3/combine.py

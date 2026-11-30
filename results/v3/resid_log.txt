@@ -1,0 +1,1 @@
+[  8.7 min] img_vf24_resid vol_high; image branch kept in 71% of fold-seeds

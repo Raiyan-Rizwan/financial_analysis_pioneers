@@ -42,6 +42,25 @@ Each run writes to `results/ablation/<timestamp>/` (git-ignored). The shared res
 
 Results: [`results/v2/mv2_093005bbb3bf/RESULTS.md`](results/v2/mv2_093005bbb3bf/RESULTS.md). Headline: no model beats a constant guess on 5-day direction; volatility is predictable (about 69–70% for HAR and for logistic regression on VIX and the Mag 7 index), and image models trail the linear ones there.
 
+## v3: can image models beat logistic regression?
+
+[`experiments/v3/`](experiments/v3/) uses the v2 dataset and the same 15 purged walk-forward folds (July 2019 – October 2026, 1,827 test windows), so every number is comparable with v2. Image models in v3 are the small CNN (about 100k parameters), not ResNet-34 or Vision-LSTM.
+
+```bash
+.venv/bin/python experiments/v3/beat_logreg.py     # feature, boosting, 1D CNN/GRU, cross-sectional and backtest baselines
+.venv/bin/python experiments/v3/image_models.py    # image models and logistic regressions on the same inputs
+.venv/bin/python experiments/v3/combine.py         # linear + image combinations (average, blend, stack)
+```
+
+Results: [`results/v3/FINDINGS_FOR_SLIDES.txt`](results/v3/FINDINGS_FOR_SLIDES.txt), tables in `results/v3/*.csv`, figures in `results/v3/figures/`. Headlines:
+
+- **Direction:** still not predictable. Every model, image or linear, is within noise of AUC 0.5.
+- **Volatility (`vol_high`):** imaging only VIX and the index, instead of all 14 series, lifts the image CNN from AUC 0.604 to 0.720. A residual model (logistic regression plus a CNN correction from the images) reaches 0.734, which significantly beats the original logistic baseline (0.672) but not the strongest logistic models (0.742–0.765).
+- **Image + linear ensembles:** averaging an image model with a linear model significantly improves the linear model, by up to +0.064 AUC. Linear ensemble + image ensemble gives the best AUC in the project, 0.773.
+- **Volatility timing:** halving exposure to the Mag 7 index in weeks predicted to be volatile raises the Sharpe ratio from 1.12 to 1.27 and cuts the maximum drawdown from −48% to −34%.
+
+![Image model progress](results/v3/figures/image_model_progress.png)
+
 ## Setup
 
 ```bash

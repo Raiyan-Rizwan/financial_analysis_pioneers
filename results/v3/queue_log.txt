@@ -1,0 +1,5 @@
+[ 10.5 min] img_vf_resid vol_high (631s); image branch kept in 76% of fold-seeds
+[ 20.8 min] img_vf_hyb_auc vol_high (620s)
+[ 20.9 min] lr_vf up (4s)
+[ 20.9 min] lr_vf_last up (0s)
+[ 24.0 min] img_vm up (184s)
