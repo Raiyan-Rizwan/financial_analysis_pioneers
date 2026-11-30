@@ -1,0 +1,34 @@
+{
+  "seeds": [
+    490,
+    491,
+    492
+  ],
+  "configs": {
+    "logreg": [
+      "logreg",
+      "series"
+    ],
+    "resnet34_gadf": [
+      "resnet34",
+      "gadf"
+    ],
+    "small_cnn_both": [
+      "small_cnn",
+      "both"
+    ],
+    "idea1_merged": [
+      "merged_cnn",
+      "merged"
+    ],
+    "idea2_tokens": [
+      "token_net",
+      "merged"
+    ]
+  },
+  "max_epochs": 15,
+  "patience": 4,
+  "val_start": "2023-07-28",
+  "test_start": "2025-03-11",
+  "device": "mps"
+}
