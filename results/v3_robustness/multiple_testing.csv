@@ -1,0 +1,182 @@
+family,m,test,p_raw,p_conservative,p_holm,q_bh,survives_holm,survives_bh
+F1 combinations vol_high,110,lr | cnn | avg 50/50 [p_not_better],0.727,0.7272727272727273,1.0,1.0,False,False
+F1 combinations vol_high,110,lr | cnn | blend (past folds) [p_not_better],0.78,0.7802197802197802,1.0,1.0,False,False
+F1 combinations vol_high,110,lr | cnn | stack (past folds) [p_not_better],1.0,1.0,1.0,1.0,False,False
+F1 combinations vol_high,110,lr | cnn_gaf3 | avg 50/50 [p_not_better],0.447,0.44755244755244755,1.0,1.0,False,False
+F1 combinations vol_high,110,lr | cnn_gaf3 | blend (past folds) [p_not_better],0.756,0.7562437562437563,1.0,1.0,False,False
+F1 combinations vol_high,110,lr | cnn_gaf3 | stack (past folds) [p_not_better],0.998,0.998001998001998,1.0,1.0,False,False
+F1 combinations vol_high,110,lr | img_vf | avg 50/50 [p_not_better],0.887,0.8871128871128872,1.0,1.0,False,False
+F1 combinations vol_high,110,lr | img_vf | blend (past folds) [p_not_better],0.981,0.981018981018981,1.0,1.0,False,False
+F1 combinations vol_high,110,lr | img_vf | stack (past folds) [p_not_better],1.0,1.0,1.0,1.0,False,False
+F1 combinations vol_high,110,lr | img_vm | avg 50/50 [p_not_better],0.0,0.000999000999000999,0.10989010989010989,0.027472527472527476,False,True
+F1 combinations vol_high,110,lr | img_vm | blend (past folds) [p_not_better],0.056,0.056943056943056944,1.0,0.34798534798534797,False,False
+F1 combinations vol_high,110,lr | img_vm | stack (past folds) [p_not_better],0.061,0.061938061938061936,1.0,0.3585887796414112,False,False
+F1 combinations vol_high,110,lr | img_vm_auc | avg 50/50 [p_not_better],0.005,0.005994005994005994,0.6113886113886113,0.06593406593406594,False,False
+F1 combinations vol_high,110,lr | img_vm_auc | blend (past folds) [p_not_better],0.0,0.000999000999000999,0.10989010989010989,0.027472527472527476,False,True
+F1 combinations vol_high,110,lr | img_vm_auc | stack (past folds) [p_not_better],0.822,0.8221778221778222,1.0,1.0,False,False
+F1 combinations vol_high,110,lr | img_vm24_auc | avg 50/50 [p_not_better],0.028,0.028971028971028972,1.0,0.2451394759087067,False,False
+F1 combinations vol_high,110,lr | img_vm24_auc | blend (past folds) [p_not_better],0.036,0.03696303696303696,1.0,0.28571428571428575,False,False
+F1 combinations vol_high,110,lr | img_vm24_auc | stack (past folds) [p_not_better],0.692,0.6923076923076923,1.0,1.0,False,False
+F1 combinations vol_high,110,lr | img_ens | avg 50/50 [p_not_better],0.0,0.000999000999000999,0.10989010989010989,0.027472527472527476,False,True
+F1 combinations vol_high,110,lr | img_ens | blend (past folds) [p_not_better],0.009,0.00999000999000999,0.999000999000999,0.09990009990009989,False,False
+F1 combinations vol_high,110,lr | img_ens | stack (past folds) [p_not_better],0.02,0.02097902097902098,1.0,0.19230769230769232,False,False
+F1 combinations vol_high,110,lr_vm | cnn | avg 50/50 [p_not_better],0.975,0.975024975024975,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vm | cnn | blend (past folds) [p_not_better],0.944,0.9440559440559441,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vm | cnn | stack (past folds) [p_not_better],1.0,1.0,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vm | cnn_gaf3 | avg 50/50 [p_not_better],0.737,0.7372627372627373,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vm | cnn_gaf3 | blend (past folds) [p_not_better],0.419,0.4195804195804196,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vm | cnn_gaf3 | stack (past folds) [p_not_better],0.988,0.988011988011988,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vm | img_vf | avg 50/50 [p_not_better],1.0,1.0,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vm | img_vf | blend (past folds) [p_not_better],0.978,0.978021978021978,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vm | img_vf | stack (past folds) [p_not_better],1.0,1.0,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vm | img_vm | avg 50/50 [p_not_better],0.2,0.2007992007992008,1.0,0.9203296703296704,False,False
+F1 combinations vol_high,110,lr_vm | img_vm | blend (past folds) [p_not_better],0.609,0.6093906093906094,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vm | img_vm | stack (past folds) [p_not_better],0.86,0.8601398601398601,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vm | img_vm_auc | avg 50/50 [p_not_better],0.551,0.5514485514485514,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vm | img_vm_auc | blend (past folds) [p_not_better],0.162,0.16283716283716285,1.0,0.7787864309603441,False,False
+F1 combinations vol_high,110,lr_vm | img_vm_auc | stack (past folds) [p_not_better],0.996,0.996003996003996,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vm | img_vm24_auc | avg 50/50 [p_not_better],0.91,0.9100899100899101,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vm | img_vm24_auc | blend (past folds) [p_not_better],0.674,0.6743256743256744,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vm | img_vm24_auc | stack (past folds) [p_not_better],0.989,0.989010989010989,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vm | img_ens | avg 50/50 [p_not_better],0.05,0.05094905094905095,1.0,0.3296703296703297,False,False
+F1 combinations vol_high,110,lr_vm | img_ens | blend (past folds) [p_not_better],0.114,0.11488511488511488,1.0,0.6017791732077445,False,False
+F1 combinations vol_high,110,lr_vm | img_ens | stack (past folds) [p_not_better],0.7,0.7002997002997003,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | cnn | avg 50/50 [p_not_better],0.999,0.999000999000999,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | cnn | blend (past folds) [p_not_better],1.0,1.0,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | cnn | stack (past folds) [p_not_better],0.991,0.991008991008991,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | cnn_gaf3 | avg 50/50 [p_not_better],0.972,0.972027972027972,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | cnn_gaf3 | blend (past folds) [p_not_better],1.0,1.0,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | cnn_gaf3 | stack (past folds) [p_not_better],0.997,0.997002997002997,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | img_vf | avg 50/50 [p_not_better],1.0,1.0,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | img_vf | blend (past folds) [p_not_better],0.979,0.9790209790209791,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | img_vf | stack (past folds) [p_not_better],0.992,0.9920079920079921,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | img_vm | avg 50/50 [p_not_better],0.674,0.6743256743256744,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | img_vm | blend (past folds) [p_not_better],0.622,0.6223776223776224,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | img_vm | stack (past folds) [p_not_better],0.804,0.8041958041958042,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | img_vm_auc | avg 50/50 [p_not_better],0.775,0.7752247752247752,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | img_vm_auc | blend (past folds) [p_not_better],0.602,0.6023976023976024,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | img_vm_auc | stack (past folds) [p_not_better],0.971,0.971028971028971,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | img_vm24_auc | avg 50/50 [p_not_better],0.926,0.926073926073926,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | img_vm24_auc | blend (past folds) [p_not_better],0.703,0.7032967032967034,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | img_vm24_auc | stack (past folds) [p_not_better],0.985,0.985014985014985,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | img_ens | avg 50/50 [p_not_better],0.396,0.3966033966033966,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | img_ens | blend (past folds) [p_not_better],0.48,0.4805194805194805,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | img_ens | stack (past folds) [p_not_better],0.833,0.8331668331668332,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_feat | cnn | avg 50/50 [p_not_better],0.826,0.8261738261738262,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_feat | cnn | blend (past folds) [p_not_better],0.761,0.7612387612387612,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_feat | cnn | stack (past folds) [p_not_better],1.0,1.0,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_feat | cnn_gaf3 | avg 50/50 [p_not_better],0.692,0.6923076923076923,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_feat | cnn_gaf3 | blend (past folds) [p_not_better],0.54,0.5404595404595405,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_feat | cnn_gaf3 | stack (past folds) [p_not_better],0.987,0.987012987012987,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_feat | img_vf | avg 50/50 [p_not_better],1.0,1.0,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_feat | img_vf | blend (past folds) [p_not_better],0.983,0.983016983016983,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_feat | img_vf | stack (past folds) [p_not_better],1.0,1.0,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_feat | img_vm | avg 50/50 [p_not_better],0.004,0.004995004995004995,0.5144855144855145,0.06593406593406594,False,False
+F1 combinations vol_high,110,lr_feat | img_vm | blend (past folds) [p_not_better],0.046,0.04695304695304695,1.0,0.3228021978021978,False,False
+F1 combinations vol_high,110,lr_feat | img_vm | stack (past folds) [p_not_better],0.256,0.25674325674325676,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_feat | img_vm_auc | avg 50/50 [p_not_better],0.002,0.002997002997002997,0.3146853146853147,0.04709576138147567,False,True
+F1 combinations vol_high,110,lr_feat | img_vm_auc | blend (past folds) [p_not_better],0.001,0.001998001998001998,0.21178821178821178,0.04395604395604395,False,True
+F1 combinations vol_high,110,lr_feat | img_vm_auc | stack (past folds) [p_not_better],0.005,0.005994005994005994,0.6113886113886113,0.06593406593406594,False,False
+F1 combinations vol_high,110,lr_feat | img_vm24_auc | avg 50/50 [p_not_better],0.123,0.12387612387612387,1.0,0.6193806193806193,False,False
+F1 combinations vol_high,110,lr_feat | img_vm24_auc | blend (past folds) [p_not_better],0.099,0.0999000999000999,1.0,0.5494505494505495,False,False
+F1 combinations vol_high,110,lr_feat | img_vm24_auc | stack (past folds) [p_not_better],0.73,0.7302697302697303,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_feat | img_ens | avg 50/50 [p_not_better],0.0,0.000999000999000999,0.10989010989010989,0.027472527472527476,False,True
+F1 combinations vol_high,110,lr_feat | img_ens | blend (past folds) [p_not_better],0.002,0.002997002997002997,0.3146853146853147,0.04709576138147567,False,True
+F1 combinations vol_high,110,lr_feat | img_ens | stack (past folds) [p_not_better],0.038,0.03896103896103896,1.0,0.28571428571428575,False,False
+F1 combinations vol_high,110,ens_lin | cnn | avg 50/50 [p_not_better],0.998,0.998001998001998,1.0,1.0,False,False
+F1 combinations vol_high,110,ens_lin | cnn | blend (past folds) [p_not_better],1.0,1.0,1.0,1.0,False,False
+F1 combinations vol_high,110,ens_lin | cnn | stack (past folds) [p_not_better],0.999,0.999000999000999,1.0,1.0,False,False
+F1 combinations vol_high,110,ens_lin | cnn_gaf3 | avg 50/50 [p_not_better],0.966,0.9660339660339661,1.0,1.0,False,False
+F1 combinations vol_high,110,ens_lin | cnn_gaf3 | blend (past folds) [p_not_better],1.0,1.0,1.0,1.0,False,False
+F1 combinations vol_high,110,ens_lin | cnn_gaf3 | stack (past folds) [p_not_better],0.98,0.98001998001998,1.0,1.0,False,False
+F1 combinations vol_high,110,ens_lin | img_vf | avg 50/50 [p_not_better],1.0,1.0,1.0,1.0,False,False
+F1 combinations vol_high,110,ens_lin | img_vf | blend (past folds) [p_not_better],0.91,0.9100899100899101,1.0,1.0,False,False
+F1 combinations vol_high,110,ens_lin | img_vf | stack (past folds) [p_not_better],0.968,0.968031968031968,1.0,1.0,False,False
+F1 combinations vol_high,110,ens_lin | img_vm | avg 50/50 [p_not_better],0.585,0.5854145854145855,1.0,1.0,False,False
+F1 combinations vol_high,110,ens_lin | img_vm | blend (past folds) [p_not_better],0.599,0.5994005994005994,1.0,1.0,False,False
+F1 combinations vol_high,110,ens_lin | img_vm | stack (past folds) [p_not_better],0.73,0.7302697302697303,1.0,1.0,False,False
+F1 combinations vol_high,110,ens_lin | img_vm_auc | avg 50/50 [p_not_better],0.603,0.6033966033966034,1.0,1.0,False,False
+F1 combinations vol_high,110,ens_lin | img_vm_auc | blend (past folds) [p_not_better],0.341,0.34165834165834164,1.0,1.0,False,False
+F1 combinations vol_high,110,ens_lin | img_vm_auc | stack (past folds) [p_not_better],0.39,0.3906093906093906,1.0,1.0,False,False
+F1 combinations vol_high,110,ens_lin | img_vm24_auc | avg 50/50 [p_not_better],0.94,0.9400599400599401,1.0,1.0,False,False
+F1 combinations vol_high,110,ens_lin | img_vm24_auc | blend (past folds) [p_not_better],0.939,0.939060939060939,1.0,1.0,False,False
+F1 combinations vol_high,110,ens_lin | img_vm24_auc | stack (past folds) [p_not_better],0.984,0.984015984015984,1.0,1.0,False,False
+F1 combinations vol_high,110,ens_lin | img_ens | avg 50/50 [p_not_better],0.277,0.2777222777222777,1.0,1.0,False,False
+F1 combinations vol_high,110,ens_lin | img_ens | blend (past folds) [p_not_better],0.556,0.5564435564435565,1.0,1.0,False,False
+F1 combinations vol_high,110,ens_lin | img_ens | stack (past folds) [p_not_better],0.344,0.34465534465534464,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | img_vf_hyb | joint model [p_not_better],1.0,1.0,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | img_vf_hyb_auc | joint model [p_not_better],1.0,1.0,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | img_vf_resid | joint model [p_not_better],1.0,1.0,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vf_last | img_vf24_resid | joint model [p_not_better],1.0,1.0,1.0,1.0,False,False
+F1 combinations vol_high,110,lr_vm | img_vm_resid | joint model [p_not_better],0.651,0.6513486513486514,1.0,1.0,False,False
+F2a image_results vol_high vs lr,16,lr_vf_last [p_vs_lr],0.0,0.000999000999000999,0.015984015984015984,0.007992007992007992,True,True
+F2a image_results vol_high vs lr,16,hgb_feat [p_vs_lr],0.002,0.002997002997002997,0.03896103896103896,0.011988011988011988,True,True
+F2a image_results vol_high vs lr,16,lr_vm [p_vs_lr],0.001,0.001998001998001998,0.027972027972027972,0.010656010656010656,True,True
+F2a image_results vol_high vs lr,16,har [p_vs_lr],0.0,0.000999000999000999,0.015984015984015984,0.007992007992007992,True,True
+F2a image_results vol_high vs lr,16,img_vm_resid [p_vs_lr],0.01,0.01098901098901099,0.13186813186813187,0.035164835164835165,False,True
+F2a image_results vol_high vs lr,16,lr_feat [p_vs_lr],0.024,0.024975024975024976,0.27472527472527475,0.06660006660006661,False,False
+F2a image_results vol_high vs lr,16,lr_vf [p_vs_lr],0.03,0.030969030969030968,0.3096903096903097,0.07078635650064222,False,False
+F2a image_results vol_high vs lr,16,img_vm [p_vs_lr],0.045,0.04595404595404595,0.41358641358641357,0.0919080919080919,False,False
+F2a image_results vol_high vs lr,16,img_vf24_resid [p_vs_lr],0.177,0.17782217782217782,1.0,0.31612831612831616,False,False
+F2a image_results vol_high vs lr,16,img_vf_resid [p_vs_lr],0.225,0.22577422577422576,1.0,0.3385705203887022,False,False
+F2a image_results vol_high vs lr,16,img_vm_auc [p_vs_lr],0.232,0.23276723276723277,1.0,0.3385705203887022,False,False
+F2a image_results vol_high vs lr,16,img_vm24_auc [p_vs_lr],0.517,0.5174825174825175,1.0,0.68997668997669,False,False
+F2a image_results vol_high vs lr,16,cnn_gaf3 [p_vs_lr],0.936,0.936063936063936,1.0,0.998001998001998,False,False
+F2a image_results vol_high vs lr,16,img_vf_hyb_auc [p_vs_lr],0.974,0.974025974025974,1.0,0.998001998001998,False,False
+F2a image_results vol_high vs lr,16,img_vf_hyb [p_vs_lr],0.979,0.9790209790209791,1.0,0.998001998001998,False,False
+F2a image_results vol_high vs lr,16,img_vf [p_vs_lr],0.998,0.998001998001998,1.0,0.998001998001998,False,False
+F2b image_results vol_high vs lr_vm,16,lr_vf_last [p_vs_lr_vm],0.042,0.04295704295704296,0.6873126873126874,0.6873126873126874,False,False
+F2b image_results vol_high vs lr_vm,16,hgb_feat [p_vs_lr_vm],0.348,0.34865134865134867,1.0,1.0,False,False
+F2b image_results vol_high vs lr_vm,16,har [p_vs_lr_vm],0.512,0.5124875124875125,1.0,1.0,False,False
+F2b image_results vol_high vs lr_vm,16,img_vm_resid [p_vs_lr_vm],0.651,0.6513486513486514,1.0,1.0,False,False
+F2b image_results vol_high vs lr_vm,16,lr_feat [p_vs_lr_vm],0.784,0.7842157842157842,1.0,1.0,False,False
+F2b image_results vol_high vs lr_vm,16,lr_vf [p_vs_lr_vm],0.823,0.8231768231768232,1.0,1.0,False,False
+F2b image_results vol_high vs lr_vm,16,img_vm [p_vs_lr_vm],0.886,0.8861138861138861,1.0,1.0,False,False
+F2b image_results vol_high vs lr_vm,16,img_vf24_resid [p_vs_lr_vm],0.978,0.978021978021978,1.0,1.0,False,False
+F2b image_results vol_high vs lr_vm,16,img_vf_resid [p_vs_lr_vm],0.976,0.9760239760239761,1.0,1.0,False,False
+F2b image_results vol_high vs lr_vm,16,img_vm_auc [p_vs_lr_vm],0.975,0.975024975024975,1.0,1.0,False,False
+F2b image_results vol_high vs lr_vm,16,lr [p_vs_lr_vm],0.999,0.999000999000999,1.0,1.0,False,False
+F2b image_results vol_high vs lr_vm,16,img_vm24_auc [p_vs_lr_vm],0.999,0.999000999000999,1.0,1.0,False,False
+F2b image_results vol_high vs lr_vm,16,cnn_gaf3 [p_vs_lr_vm],1.0,1.0,1.0,1.0,False,False
+F2b image_results vol_high vs lr_vm,16,img_vf_hyb_auc [p_vs_lr_vm],1.0,1.0,1.0,1.0,False,False
+F2b image_results vol_high vs lr_vm,16,img_vf_hyb [p_vs_lr_vm],1.0,1.0,1.0,1.0,False,False
+F2b image_results vol_high vs lr_vm,16,img_vf [p_vs_lr_vm],1.0,1.0,1.0,1.0,False,False
+F3 index_results vol_high p_vs_har,13,ens_all [p_vs_har],0.006,0.006993006993006993,0.09090909090909091,0.05844155844155845,False,False
+F3 index_results vol_high p_vs_har,13,ens_lin [p_vs_har],0.008,0.008991008991008992,0.1078921078921079,0.05844155844155845,False,False
+F3 index_results vol_high p_vs_har,13,hgb_feat [p_vs_har],0.338,0.3386613386613387,1.0,1.0,False,False
+F3 index_results vol_high p_vs_har,13,lr_vm [p_vs_har],0.488,0.4885114885114885,1.0,1.0,False,False
+F3 index_results vol_high p_vs_har,13,rf_feat [p_vs_har],0.56,0.5604395604395604,1.0,1.0,False,False
+F3 index_results vol_high p_vs_har,13,enet_feat [p_vs_har],0.528,0.5284715284715285,1.0,1.0,False,False
+F3 index_results vol_high p_vs_har,13,lr_feat [p_vs_har],0.752,0.7522477522477522,1.0,1.0,False,False
+F3 index_results vol_high p_vs_har,13,lin_plus_img [p_vs_har],0.876,0.8761238761238761,1.0,1.0,False,False
+F3 index_results vol_high p_vs_har,13,tcn [p_vs_har],0.981,0.981018981018981,1.0,1.0,False,False
+F3 index_results vol_high p_vs_har,13,lr [p_vs_har],1.0,1.0,1.0,1.0,False,False
+F3 index_results vol_high p_vs_har,13,gru [p_vs_har],1.0,1.0,1.0,1.0,False,False
+F3 index_results vol_high p_vs_har,13,cnn_gaf3 [p_vs_har],1.0,1.0,1.0,1.0,False,False
+F3 index_results vol_high p_vs_har,13,cnn [p_vs_har],1.0,1.0,1.0,1.0,False,False
+F3 index_results vol_high p_vs_lr_vm,13,ens_all [p_vs_lr_vm],0.008,0.008991008991008992,0.1078921078921079,0.05844155844155845,False,False
+F3 index_results vol_high p_vs_lr_vm,13,ens_lin [p_vs_lr_vm],0.005,0.005994005994005994,0.07792207792207792,0.05844155844155845,False,False
+F3 index_results vol_high p_vs_lr_vm,13,hgb_feat [p_vs_lr_vm],0.348,0.34865134865134867,1.0,1.0,False,False
+F3 index_results vol_high p_vs_lr_vm,13,har [p_vs_lr_vm],0.512,0.5124875124875125,1.0,1.0,False,False
+F3 index_results vol_high p_vs_lr_vm,13,rf_feat [p_vs_lr_vm],0.595,0.5954045954045954,1.0,1.0,False,False
+F3 index_results vol_high p_vs_lr_vm,13,enet_feat [p_vs_lr_vm],0.574,0.5744255744255744,1.0,1.0,False,False
+F3 index_results vol_high p_vs_lr_vm,13,lr_feat [p_vs_lr_vm],0.784,0.7842157842157842,1.0,1.0,False,False
+F3 index_results vol_high p_vs_lr_vm,13,lin_plus_img [p_vs_lr_vm],0.89,0.8901098901098901,1.0,1.0,False,False
+F3 index_results vol_high p_vs_lr_vm,13,tcn [p_vs_lr_vm],0.988,0.988011988011988,1.0,1.0,False,False
+F3 index_results vol_high p_vs_lr_vm,13,lr [p_vs_lr_vm],0.999,0.999000999000999,1.0,1.0,False,False
+F3 index_results vol_high p_vs_lr_vm,13,gru [p_vs_lr_vm],1.0,1.0,1.0,1.0,False,False
+F3 index_results vol_high p_vs_lr_vm,13,cnn_gaf3 [p_vs_lr_vm],1.0,1.0,1.0,1.0,False,False
+F3 index_results vol_high p_vs_lr_vm,13,cnn [p_vs_lr_vm],1.0,1.0,1.0,1.0,False,False
+F3 index_results vol_high p_vs_lr,13,ens_all [p_vs_lr],0.0,0.000999000999000999,0.012987012987012988,0.004329004329004329,True,True
+F3 index_results vol_high p_vs_lr,13,ens_lin [p_vs_lr],0.0,0.000999000999000999,0.012987012987012988,0.004329004329004329,True,True
+F3 index_results vol_high p_vs_lr,13,hgb_feat [p_vs_lr],0.002,0.002997002997002997,0.026973026973026972,0.006493506493506493,True,True
+F3 index_results vol_high p_vs_lr,13,lr_vm [p_vs_lr],0.001,0.001998001998001998,0.01998001998001998,0.006493506493506493,True,True
+F3 index_results vol_high p_vs_lr,13,har [p_vs_lr],0.0,0.000999000999000999,0.012987012987012988,0.004329004329004329,True,True
+F3 index_results vol_high p_vs_lr,13,rf_feat [p_vs_lr],0.006,0.006993006993006993,0.04895104895104895,0.012987012987012988,True,True
+F3 index_results vol_high p_vs_lr,13,enet_feat [p_vs_lr],0.002,0.002997002997002997,0.026973026973026972,0.006493506493506493,True,True
+F3 index_results vol_high p_vs_lr,13,lr_feat [p_vs_lr],0.024,0.024975024975024976,0.14985014985014986,0.040584415584415584,False,True
+F3 index_results vol_high p_vs_lr,13,lin_plus_img [p_vs_lr],0.054,0.054945054945054944,0.27472527472527475,0.07936507936507936,False,False
+F3 index_results vol_high p_vs_lr,13,tcn [p_vs_lr],0.238,0.23876123876123875,0.955044955044955,0.3103896103896104,False,False
+F3 index_results vol_high p_vs_lr,13,gru [p_vs_lr],0.721,0.7212787212787213,1.0,0.8524203069657615,False,False
+F3 index_results vol_high p_vs_lr,13,cnn_gaf3 [p_vs_lr],0.936,0.936063936063936,1.0,0.993006993006993,False,False
+F3 index_results vol_high p_vs_lr,13,cnn [p_vs_lr],0.993,0.993006993006993,1.0,0.993006993006993,False,False
